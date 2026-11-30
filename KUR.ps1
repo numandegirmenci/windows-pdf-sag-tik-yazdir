@@ -20,9 +20,12 @@ if ((Split-Path -Path $exe -Leaf) -notmatch '^SumatraPDF[^\\/]*\.exe$') {
 }
 
 $base = 'HKCU:\Software\Classes\SystemFileAssociations\.pdf\shell'
+# ASCII source for Windows PowerShell 5.1; build Turkish labels explicitly.
+$printLabel = 'Yazd' + [char]0x0131 + 'r'
+$dialogLabel = $printLabel + ' (Yaz' + [char]0x0131 + 'c' + [char]0x0131 + ' Se' + [char]0x00E7 + ')'
 $entries = @(
-    @{ Key = 'OpenSourcePdfQuickPrint'; Label = 'Yazdir (Varsayilan Yazici)'; Args = '-print-to-default -print-settings "fit,center,paper=A4,ignore-pdf-print-settings"' },
-    @{ Key = 'OpenSourcePdfPrintDialog'; Label = 'Yazdir (Yazici Sec)'; Args = '-print-dialog -exit-when-done' }
+    @{ Key = 'OpenSourcePdfQuickPrint'; Label = $printLabel; Args = '-print-to-default -print-settings "fit,center,paper=A4,ignore-pdf-print-settings"' },
+    @{ Key = 'OpenSourcePdfPrintDialog'; Label = $dialogLabel; Args = '-print-dialog -exit-when-done' }
 )
 
 # Yalnizca kendi onceki kurulumumuzu guncelle; baska araclara dokunma.
@@ -44,6 +47,29 @@ foreach ($entry in $entries) {
     New-ItemProperty -Path $key -Name 'PdfQuickPrintProject' -PropertyType String -Value '1' -Force | Out-Null
     $command = '"' + $exe + '" ' + $entry.Args + ' "%1"'
     Set-Item -Path "$key\command" -Value $command
+}
+
+
+# Earlier installations used these two known names without a project marker.
+# Only offer removal if the label and Sumatra print command match.
+$legacy = @(
+    @{ Key = 'PDFDirectPrint'; Label = $printLabel; Verb = '-print-to-default' },
+    @{ Key = 'PDFPrintDialog'; Label = $dialogLabel; Verb = '-print-dialog' }
+)
+foreach ($entry in $legacy) {
+    $key = "$base\$($entry.Key)"
+    if (-not (Test-Path -LiteralPath $key)) { continue }
+    $label = (Get-Item -LiteralPath $key).GetValue('')
+    $commandKey = Get-Item -LiteralPath "$key\command" -ErrorAction SilentlyContinue
+    $command = if ($commandKey) { $commandKey.GetValue('') } else { '' }
+    if ($label -eq $entry.Label -and $command -match '^"[^"]*\\SumatraPDF[^"\\]*\.exe"\s+' -and $command -match ('(?:^|\s)' + [regex]::Escape($entry.Verb) + '(?:\s|$)')) {
+        $answer = Read-Host "Eski ve yinelenen $($entry.Key) kaydi kaldirilsin mi? (E/H)"
+        if ($answer -eq 'E') {
+            Remove-Item -LiteralPath $key -Recurse -Force
+        }
+    } else {
+        Write-Warning "Eski kayit otomatik dogrulanamadi, dokunulmadi: $($entry.Key)"
+    }
 }
 
 Write-Host ''
