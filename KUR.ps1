@@ -21,15 +21,18 @@ if ((Split-Path -Path $exe -Leaf) -notmatch '^SumatraPDF[^\\/]*\.exe$') {
 
 $base = 'HKCU:\Software\Classes\SystemFileAssociations\.pdf\shell'
 $entries = @(
-    @{ Key = 'OpenSourcePdfQuickPrint'; Label = 'Yazdir (Varsayilan Yazici)'; Args = '-print-to-default' },
+    @{ Key = 'OpenSourcePdfQuickPrint'; Label = 'Yazdir (Varsayilan Yazici)'; Args = '-print-to-default -print-settings "fit,center,paper=A4,ignore-pdf-print-settings"' },
     @{ Key = 'OpenSourcePdfPrintDialog'; Label = 'Yazdir (Yazici Sec)'; Args = '-print-dialog -exit-when-done' }
 )
 
-# Baskasinin mevcut baglam menusu komutlarini degistirmeyelim.
+# Yalnizca kendi onceki kurulumumuzu guncelle; baska araclara dokunma.
 foreach ($entry in $entries) {
     $key = "$base\$($entry.Key)"
     if (Test-Path -LiteralPath $key) {
-        throw "Bu secenek zaten mevcut: $key. Mevcut ayarlar degistirilmedi."
+        $marker = (Get-ItemProperty -LiteralPath $key -Name 'PdfQuickPrintProject' -ErrorAction SilentlyContinue).PdfQuickPrintProject
+        if ($marker -ne '1') {
+            throw "Bu secenek baska bir araca ait: $key. Mevcut ayarlar degistirilmedi."
+        }
     }
 }
 
@@ -46,5 +49,7 @@ foreach ($entry in $entries) {
 Write-Host ''
 Write-Host 'Tamamlandi! PDF dosyasina sag tiklayin.' -ForegroundColor Green
 Write-Host 'Windows 11 icin gerekirse: Diger secenekleri goster.'
+Write-Host 'Varsayilan yazici: A4, sayfaya sigdir ve ortala.'
+Write-Host 'Yazici Sec: kagit ve olcek ayarlarini pencereden kontrol edin.'
 Write-Host 'PDF varsayilan uygulamaniz degistirilmedi.'
 Write-Host 'NOT: SumatraPDF.exe dosyasini sonradan tasimayin.'
