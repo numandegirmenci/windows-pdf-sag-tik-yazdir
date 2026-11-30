@@ -2,7 +2,7 @@
 
 PDF dosyaları **Vivaldi ile açılmaya devam ederken** Windows Dosya Gezgini'ndeki sağ tık menüsüne iki yazdırma komutu ekleyen küçük ve ücretsiz PowerShell aracı.
 
-- **Yazdır (Varsayılan Yazıcı):** Dosyayı doğrudan varsayılan yazıcıya gönderir; A4 kağıt boyutu, orantılı sayfaya sığdırma ve ortalama istenir; önizleme göstermez.
+- **Yazdır:** Dosyayı doğrudan varsayılan yazıcıya gönderir; A4 kağıt boyutu, orantılı sayfaya sığdırma ve ortalama istenir; önizleme göstermez.
 - **Yazdır (Yazıcı Seç):** SumatraPDF'nin yazdırma penceresini açar. Bu seçenekte kağıt boyutu ve ölçek kullanıcı tarafından kontrol edilir.
 - PDF'nin varsayılan uygulamasını değiştirmez.
 - Kayıt defteri değişiklikleri yalnızca oturum açmış **kullanıcının hesabında (HKCU)** yapılır; çoğu ortamda yönetici izni gerekmez.
@@ -26,7 +26,7 @@ PowerShell betik çalıştırmayı engelliyorsa kurumun güvenlik politikasını
 
 ## Mevcut kurulumu güncelleme
 
-Güncel `KUR.ps1` dosyasını tekrar çalıştırıp SumatraPDF uygulamasını seçin. Eski kurulumun bu araca ait iki menüsü yerinde güncellenir; önce kaldırmanız gerekmez. Başka araçlara ait menüler değiştirilmez.
+Güncel `KUR.ps1` dosyasını tekrar çalıştırıp SumatraPDF uygulamasını seçin. Eski kurulumun bu araca ait iki menüsü yerinde güncellenir; önce kaldırmanız gerekmez. Eski `PDFDirectPrint` ve `PDFPrintDialog` kayıtları tanınan SumatraPDF yazdırma komutlarıyla eşleşirse bunların kaldırılması için ayrı ayrı onay istenir. Başka araçlara ait menüler değiştirilmez.
 
 ## A4 yazdırma
 
