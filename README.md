@@ -2,8 +2,8 @@
 
 PDF dosyaları **Vivaldi ile açılmaya devam ederken** Windows Dosya Gezgini'ndeki sağ tık menüsüne iki yazdırma komutu ekleyen küçük ve ücretsiz PowerShell aracı.
 
-- **Yazdır (Varsayılan Yazıcı):** Dosyayı doğrudan varsayılan yazıcıya gönderir; önizleme göstermez.
-- **Yazdır (Yazıcı Seç):** SumatraPDF'nin yazdırma penceresini açar.
+- **Yazdır (Varsayılan Yazıcı):** Dosyayı doğrudan varsayılan yazıcıya gönderir; A4 kağıt boyutu, orantılı sayfaya sığdırma ve ortalama istenir; önizleme göstermez.
+- **Yazdır (Yazıcı Seç):** SumatraPDF'nin yazdırma penceresini açar. Bu seçenekte kağıt boyutu ve ölçek kullanıcı tarafından kontrol edilir.
 - PDF'nin varsayılan uygulamasını değiştirmez.
 - Kayıt defteri değişiklikleri yalnızca oturum açmış **kullanıcının hesabında (HKCU)** yapılır; çoğu ortamda yönetici izni gerekmez.
 - **KALDIR.ps1** ile bu aracın eklediği iki komut geri alınabilir.
@@ -11,7 +11,7 @@ PDF dosyaları **Vivaldi ile açılmaya devam ederken** Windows Dosya Gezgini'nd
 ## Gerekenler
 
 - Windows 10 veya 11 ve Windows PowerShell 5.1+.
-- [SumatraPDF Portable](https://www.sumatrapdfreader.org/download-free-pdf-viewer) (bu projeye dahil değildir).
+- [SumatraPDF Portable](https://www.sumatrapdfreader.org/download-free-pdf-viewer) (bu projeye dahil değildir). PDF içindeki baskı tercihlerini yok saymak için bu seçeneği destekleyen 3.7 veya daha yeni sürüm önerilir.
 - Kurum bilgisayarlarında kuruluşun güvenlik ve yazılım politikalarına uyulmalıdır.
 
 ## Kurulum
@@ -23,6 +23,14 @@ PDF dosyaları **Vivaldi ile açılmaya devam ederken** Windows Dosya Gezgini'nd
 5. Bir PDF'ye sağ tıkla; Windows 11'de gerekirse **Diğer seçenekleri göster** menüsüne bak.
 
 PowerShell betik çalıştırmayı engelliyorsa kurumun güvenlik politikasını aşmak yerine BT ekibinden izin isteyin.
+
+## Mevcut kurulumu güncelleme
+
+Güncel `KUR.ps1` dosyasını tekrar çalıştırıp SumatraPDF uygulamasını seçin. Eski kurulumun bu araca ait iki menüsü yerinde güncellenir; önce kaldırmanız gerekmez. Başka araçlara ait menüler değiştirilmez.
+
+## A4 yazdırma
+
+Doğrudan yazdırma komutu `-print-settings "fit,center,paper=A4,ignore-pdf-print-settings"` kullanır. Sayfalar büyütülerek veya küçültülerek yazdırılabilir alana orantılı biçimde sığdırılır; A4 kağıt ve ortalama talep edilir. PDF dosyası değiştirilmez. Yazıcının A4 desteklemesi ve sürücünün bu ayarı uygulaması gerekir; fiziksel çıktı garanti edilemez. Yazıcı seçim penceresinde A4 ve sayfaya sığdırma elle kontrol edilmelidir. [SumatraPDF komut satırı seçenekleri](https://www.sumatrapdfreader.org/docs/Command-line-arguments).
 
 ## Kaldırma
 
